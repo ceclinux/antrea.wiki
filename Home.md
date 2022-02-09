@@ -111,8 +111,8 @@ type PodReference struct {
 
 The API group is `stats.antrea.io` and the endpoints is `/apis/stats.antrea.io/v1alpha1/podmulticaststats` and `/apis/stats.antrea.io/v1alpha1/grouppodsmulticastmappings`.
 
-**Test plan**
-TBD
+**Prometheus Integration**
+Not planned to do it as discussed in https://github.com/antrea-io/antrea/issues/985
 
 **Additional context**
 PRs for this feature:
