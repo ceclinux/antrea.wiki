@@ -41,7 +41,7 @@ Same as Support NetworkPolicy statistics[https://github.com/antrea-io/antrea/iss
 
 ##### Collection API (internal)
 
-The data struct representing the collected metrics is listed as below.
+The data struct representing the collected metrics is listed as below. It can also be accessed by the command `antctl get nodestatssummary`.
 
 ```
 type PodMulticastStats struct {
@@ -69,12 +69,10 @@ type NodeStatsSummary struct {
 }
 ```
 
-The API endpoints: `/stats/multicast`.
 
 ##### Metrics API (public)
 
-The metrics API must follow the K8s convention so that it can be registered as an APIService and accessed by `antctl get metrics` and `kubectl get`.
-
+The metrics API must follow the K8s convention so that it can be registered as an APIService.
 ```
 type PodMulticastStats struct {
 	metav1.TypeMeta
@@ -102,6 +100,7 @@ type GroupPodsMulticastMappingList struct {
 	metav1.ObjectMeta
 	
 	Group  string
+        // Pods registered dynamically (IGMP/MLD) interest in a specific multicast group
 	Items  []PodReference
 }
 
@@ -111,13 +110,12 @@ type PodReference struct {
 }
 ```
 
-The API group is `stats.antrea.io` and the endpoints is `/apis/stats.antrea.io/v1alpha1/podmulticaststats`.
+The API group is `stats.antrea.io` and the endpoints is `/apis/stats.antrea.io/v1alpha1/podmulticaststats` and `/apis/stats.antrea.io/v1alpha1/grouppodsmulticastmappings`.
 
 **Describe how your solution impacts user flows**
 Users can access the NetworkPolicy metrics via the metrics API and `antctl get metrics networkpolicy`.
 
 **Describe the main design/architecture of your solution**
-
 
 **Alternative solutions that you considered**
 
