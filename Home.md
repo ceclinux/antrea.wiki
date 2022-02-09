@@ -46,21 +46,26 @@ The data struct representing the collected metrics is listed as below.
 ```
 type PodMulticastStats struct {
         Pod                PodReference
+        // Multicast packet successfully received by the pod interface
 	Inbound  	   int64
+        // Multicast packet dropped by an ACL on receive by the pod interface
 	InboundDropped     int64
+        // Multicast packet successfully transmit by the pod interface 
 	Outbound 	   int64
+        // Multicast packet dropped by an ACL on transmit by the pod interface
 	OutboundDropped    int64
+        // IGMP/MLD packet accepted and acted upon by Antrea
 	IGMPAllowed        int64
+        // IGMP/MLD packet discarded
 	IGMPDropped 	   int64
 	GroupInterestList  []IPAddress
 }
 
-type NodeMulticastSummary struct {
-	metav1.TypeMeta
-	metav1.ObjectMeta
-
+//Add field PodMulticastStats to the original NodeStatsSummary from pkg/apis/controlplane/types.go
+type NodeStatsSummary struct {
+	....
 	// List of PodMulticast metrics.
-	Items []PodMulticastStats
+	PodMulticastStats []PodMulticastStats
 }
 ```
 
