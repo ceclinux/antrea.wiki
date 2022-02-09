@@ -72,7 +72,6 @@ type NodeStatsSummary struct {
 
 ##### Metrics API (public)
 
-The metrics API must follow the K8s convention so that it can be registered as an APIService.
 ```
 type PodMulticastStats struct {
 	metav1.TypeMeta
