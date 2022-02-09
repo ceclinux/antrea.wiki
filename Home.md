@@ -1,10 +1,10 @@
 **Describe what you are trying to solve**
 
-This proposal is to collect and expose the statistical data of multicast. antrea-controller collects NetworkPolicy metrics from antrea-agent, aggregates the data, and exposes them through the antrea metrics API.
+This proposal is to collect and expose the statistical data of multicast. antrea-controller collects NetworkPolicy metrics related to multicast from antrea-agent, aggregates the data, and exposes them through the Antrea metrics API.
 
 Monitoring solutions and users can access the data via the statistics API. It can also be accessed by `antctl get nodestatssummary`, making it easier to view.
 
-The metrics data includes total number of packets allowed or dropped for given multicast pods affected by networkpolicy. The metrics is collected asynchronously and periodically like `networkpolicystats` implementation, hence the data got from the metrics API is not real-time and may have a delay up to the collection interval.
+The metrics data includes total number of packets allowed or dropped for given multicast pods affected by networkpolicy, also with information of pods joining multicast group. The metrics is collected asynchronously and periodically like `networkpolicystats` implementation, hence the data got from the metrics API is not real-time and may have a delay up to the collection interval.
 
 **Describe the solution you have in mind**
 
@@ -30,7 +30,7 @@ GROUP         PODS
 
 **Metrics collection by antrea-agent**
 
-antrea-agent is responsible for collecting metrics from openflow stats.
+antrea-agent is responsible for collecting multicast metrics from openflow stats.
 Waiting for Bin's NetworkPolicy design to fill this section.
 
 **Communication between antrea-agent and antrea-controller**
@@ -58,10 +58,11 @@ type PodMulticastStats struct {
 	IGMPAllowed        int64
         // IGMP/MLD packet discarded
 	IGMPDropped 	   int64
-	GroupInterestList  []IPAddress
+        // list of multicast IPs that the pod has joined
+	GroupJoinedList  []IPAddress
 }
 
-//Add field PodMulticastStats to the original NodeStatsSummary from pkg/apis/controlplane/types.go
+// Add field PodMulticastStats to the original NodeStatsSummary from pkg/apis/controlplane/types.go
 type NodeStatsSummary struct {
 	....
 	// List of PodMulticast metrics.
@@ -112,7 +113,7 @@ type PodReference struct {
 The API group is `stats.antrea.io` and the endpoints is `/apis/stats.antrea.io/v1alpha1/podmulticaststats` and `/apis/stats.antrea.io/v1alpha1/grouppodsmulticastmappings`.
 
 **Prometheus Integration**
-Not planned to do it as discussed in https://github.com/antrea-io/antrea/issues/985
+Not planned to do it as discussed in(https://github.com/antrea-io/antrea/issues/985)
 
 **Additional context**
 PRs for this feature:
