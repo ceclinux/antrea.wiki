@@ -35,7 +35,7 @@ Waiting for Bin's NetworkPolicy design to fill this section.
 
 **Communication between antrea-agent and antrea-controller**
 
-Same as Support NetworkPolicy statistics[https://github.com/antrea-io/antrea/issues/985]
+Same as Support NetworkPolicy statistics(https://github.com/antrea-io/antrea/issues/985)
 
 #### APIs
 
