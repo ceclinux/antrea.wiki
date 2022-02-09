@@ -112,13 +112,6 @@ type PodReference struct {
 
 The API group is `stats.antrea.io` and the endpoints is `/apis/stats.antrea.io/v1alpha1/podmulticaststats` and `/apis/stats.antrea.io/v1alpha1/grouppodsmulticastmappings`.
 
-**Describe how your solution impacts user flows**
-Users can access the NetworkPolicy metrics via the metrics API and `antctl get metrics networkpolicy`.
-
-**Describe the main design/architecture of your solution**
-
-**Alternative solutions that you considered**
-
 **Test plan**
 TBD
 
