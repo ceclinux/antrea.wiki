@@ -1,4 +1,5 @@
 **Describe what you are trying to solve**
+
 This proposal is to collect and expose the statistical data of multicast. antrea-controller collects NetworkPolicy metrics from antrea-agent, aggregates the data, and exposes them through the antrea metrics API.
 
 Monitoring solutions and users can access the data via the metrics API. It can also be accessed by antctl get metrics networkpolicy, making it easier to view.
