@@ -20,7 +20,7 @@ mcjoin-k95gb 3394/2233                232/0                     33/22
 ```
 
 ```bash
-kubectl get groupmulticaststats -o json
+kubectl get groupmulticaststats
 ```
 
 ```bash
@@ -31,7 +31,7 @@ GROUP         PODS
 **Metrics collection by antrea-agent**
 
 antrea-agent is responsible for collecting metrics from openflow stats.
-waiting for Bin's NetworkPolicy design.
+TBD: waiting for Bin's NetworkPolicy design.
 
 **Communication between antrea-agent and antrea-controller**
 
