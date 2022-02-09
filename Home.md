@@ -2,7 +2,7 @@
 
 This proposal is to collect and expose the statistical data of multicast. antrea-controller collects NetworkPolicy metrics from antrea-agent, aggregates the data, and exposes them through the antrea metrics API.
 
-Monitoring solutions and users can access the data via the metrics API. It can also be accessed by antctl get metrics networkpolicy, making it easier to view.
+Monitoring solutions and users can access the data via the statistics API. It can also be accessed by `antctl get nodestatssummary`, making it easier to view.
 
 The metrics data includes total number of packets allowed or dropped for given multicast pods affected by networkpolicy. The metrics is collected asynchronously and periodically like `networkpolicystats` implementation, hence the data got from the metrics API is not real-time and may have a delay up to the collection interval.
 
@@ -20,7 +20,7 @@ mcjoin-k95gb 3394/2233                232/0                     33/22
 ```
 
 ```bash
-kubectl get groupmulticaststats
+kubectl get grouppodsmulticastmappings
 ```
 
 ```bash
