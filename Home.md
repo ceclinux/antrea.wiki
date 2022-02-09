@@ -31,7 +31,7 @@ GROUP         PODS
 **Metrics collection by antrea-agent**
 
 antrea-agent is responsible for collecting metrics from openflow stats.
-TBD: waiting for Bin's NetworkPolicy design.
+Waiting for Bin's NetworkPolicy design to fill this section.
 
 **Communication between antrea-agent and antrea-controller**
 
