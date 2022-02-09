@@ -1,4 +1,3 @@
-Welcome to the antrea wiki!
 **Describe what you are trying to solve**
 This proposal is to collect and expose the statistical data of multicast. antrea-controller collects NetworkPolicy metrics from antrea-agent, aggregates the data, and exposes them through the antrea metrics API.
 
@@ -45,13 +44,13 @@ The data struct representing the collected metrics is listed as below.
 
 ```
 type PodMulticastStats struct {
-  Pod                PodReference
-	Inbound  				   int64
+        Pod                PodReference
+	Inbound  	   int64
 	InboundDropped     int64
-	Outbound 				   int64
+	Outbound 	   int64
 	OutboundDropped    int64
-	IGMPAllowed 		   int64
-	IGMPDropped 		   int64
+	IGMPAllowed        int64
+	IGMPDropped 	   int64
 	GroupInterestList  []IPAddress
 }
 
